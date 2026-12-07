@@ -1,4 +1,5 @@
-const CACHE='ankira-bilan-v2-1';
+const CACHE='ankira-bilan-v2-2';
+self.addEventListener('install',()=>self.skipWaiting());
 const ASSETS=['./','./index.html','./style.css','./app.js','./questionnaire.js','./config.js','./logo.jpg','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ankira-bilan-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
